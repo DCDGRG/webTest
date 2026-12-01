@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { precisionMold } from '../data/companyPhotos'
 import PageHeader from '../components/PageHeader'
 import { isZhLocale } from '../utils/locale'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -14,20 +15,6 @@ export default function Pricing() {
       ? '模具设计、CNC 加工、50T-800T 注塑成型、表面处理、装配交付一体化制造能力。'
       : 'Tooling, CNC machining, 50T–800T injection molding, finishing and assembly under one delivery path.'
   )
-
-  const capabilityProofs = isZh
-    ? [
-        { value: '2005', label: '成立年份', detail: '自 2005 年 8 月开展精密模塑业务。' },
-        { value: '50–800T', label: '注塑设备吨位', detail: '配备多种型号注塑设备。' },
-        { value: 'ISO / IATF', label: '质量体系', detail: 'ISO 9001、IATF 16949、ISO 13485。' },
-        { value: '40+', label: '技术骨干', detail: '支撑模具开发与生产技术沟通。' }
-      ]
-    : [
-        { value: '2005', label: 'Established', detail: 'Precision molding since August 2005.' },
-        { value: '50–800T', label: 'Molding capacity', detail: 'A range of injection molding machines.' },
-        { value: 'ISO / IATF', label: 'Quality systems', detail: 'ISO 9001, IATF 16949 and ISO 13485.' },
-        { value: '40+', label: 'Core technical staff', detail: 'Supporting tooling and production coordination.' }
-      ]
 
   const capabilityModules = isZh
     ? [
@@ -193,27 +180,16 @@ export default function Pricing() {
 
       <section className="manufacturing-overview-section">
         <div className="container px-4 px-lg-5">
-          <div className="manufacturing-intro">
-            <div className="manufacturing-intro-copy">
-              <p className="section-kicker">{isZh ? '能力范围' : 'Capability Scope'}</p>
-              <h2 className="section-title">
-                {isZh ? '以模具、材料与工艺协同，完成塑料零件定制制造。' : 'Coordinated tooling, materials and processes for custom plastic parts.'}
-              </h2>
-              <p className="section-subtitle mb-0">
-                {isZh
-                  ? '从 CNC 模具加工到注塑成型，再到喷漆、印刷、烫金与组装，各制造环节配套衔接。'
-                  : 'CNC toolmaking, injection molding, painting, printing, hot stamping and assembly are coordinated across production stages.'}
-              </p>
-            </div>
-            <div className="manufacturing-proof-grid">
-              {capabilityProofs.map((item) => (
-                <article key={item.label} className="manufacturing-proof-item">
-                  <strong>{item.value}</strong>
-                  <span>{item.label}</span>
-                  <p>{item.detail}</p>
-                </article>
-              ))}
-            </div>
+          <div className="manufacturing-intro-copy">
+            <p className="section-kicker">{isZh ? '能力范围' : 'Capability Scope'}</p>
+            <h2 className="section-title">
+              {isZh ? '以模具、材料与工艺协同，完成塑料零件定制制造。' : 'Coordinated tooling, materials and processes for custom plastic parts.'}
+            </h2>
+            <p className="section-subtitle mb-0">
+              {isZh
+                ? '从 CNC 模具加工到注塑成型，再到喷漆、印刷、烫金与组装，各制造环节配套衔接。'
+                : 'CNC toolmaking, injection molding, painting, printing, hot stamping and assembly are coordinated across production stages.'}
+            </p>
           </div>
         </div>
       </section>
@@ -270,28 +246,28 @@ export default function Pricing() {
             <p className="section-kicker">{isZh ? '设备与材料' : 'Equipment and Materials'}</p>
             <h2 className="section-title">{isZh ? '设备、材料与工艺范围' : 'Equipment, materials, and process range'}</h2>
           </div>
-          <div className="equipment-material-grid">
-            {equipmentGroups.map((group) => (
-              <article key={group.title} className="equipment-material-block">
-                <h3>{group.title}</h3>
-                <div className="equipment-material-list">
-                  {group.items.map((item) => (
-                    <div key={item} className="equipment-material-item">
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="material-reference-strip">
-            {materials.map((material) => (
-              <article key={material.name} className="material-reference-item">
-                <strong>{material.name}</strong>
-                <p>{material.description}</p>
-              </article>
-            ))}
+          <div className="equipment-layout">
+            <div className="equipment-specs">
+              {equipmentGroups.map((group) => (
+                <section className="equipment-group" key={group.title}>
+                  <h3>{group.title}</h3>
+                  <ul>
+                    {group.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </section>
+              ))}
+            </div>
+            <aside className="material-guide" aria-labelledby="material-guide-title">
+              <h3 id="material-guide-title">{isZh ? '材料应用参考' : 'Material applications'}</h3>
+              <dl>
+                {materials.map((material) => (
+                  <div key={material.name}>
+                    <dt>{material.name}</dt>
+                    <dd>{material.description}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
           </div>
         </div>
       </section>
@@ -330,19 +306,18 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="quote-promo-section">
+      <section className="quote-promo-section" id="project-intake" aria-labelledby="project-intake-title">
         <div className="container px-4 px-lg-5">
-          <div className="quote-promo-shell manufacturing-cta-shell">
-            <div>
-              <p className="section-kicker">{isZh ? '项目沟通' : 'Project Intake'}</p>
-              <h2 className="final-cta-title">
-                {isZh ? '已有图纸、材料方向或预计批量，可先进入制造评估。' : 'If drawings, material direction, or expected volume are ready, we can start with a manufacturing review.'}
-              </h2>
-            </div>
-            <div className="final-cta-actions">
-              <Link className="btn-cta-primary" to="/contact">{isZh ? '提交项目需求' : 'Submit Project Brief'}</Link>
-              <Link className="final-cta-link" to="/contact">
-                {isZh ? '联系项目团队' : 'Contact our team'} <i className="bi bi-arrow-right"></i>
+          <div className="manufacturing-cta-shell">
+            <img className="intake-photo" src={precisionMold.src} width="600" height="450"
+              alt={precisionMold.title[isZh ? 'zh' : 'en']} loading="lazy" />
+            <div className="intake-copy">
+              <h2 id="project-intake-title">{isZh ? '讨论零件制造方案' : 'Discuss your part with our team'}</h2>
+              <p>{isZh
+                ? '告诉我们零件用途、材料方向或预计批量。已有图纸时，可在后续沟通中补充，便于评估模具与成型方案。'
+                : 'Tell us about the application, material or expected volume. If you have drawings, we can review them together when discussing tooling and molding.'}</p>
+              <Link className="btn-cta-primary" to="/contact">
+                {isZh ? '提交项目需求' : 'Submit a project brief'} <i className="bi bi-arrow-right" aria-hidden="true" />
               </Link>
             </div>
           </div>

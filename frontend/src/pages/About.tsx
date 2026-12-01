@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { workshopPhotos } from '../data/companyPhotos'
+import { businessLicense, workshopPhotos } from '../data/companyPhotos'
 import PageHeader from '../components/PageHeader'
 import { isZhLocale } from '../utils/locale'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -52,6 +52,7 @@ export default function About() {
         showLogo
         ctaLabel={isZh ? '查看公司概况' : 'Company Profile'}
         ctaHref="#company-intro"
+        links={[{ label: isZh ? '公司资质' : 'Company credentials', href: '#company-credentials' }]}
         metaItems={[
           {
             label: isZh ? '公司定位' : 'Company profile',
@@ -68,25 +69,24 @@ export default function About() {
         ]}
       />
 
-      <section className="py-5" id="company-intro">
+      <section className="py-5" id="company-intro" aria-labelledby="profile-title">
         <div className="container px-5 my-5">
-          <div className="row gx-5 gy-4">
-            <div className="col-lg-7">
-              <h2 className="fw-bolder gradient-text mb-4">{t('about.profileTitle')}</h2>
-              <p className="lead text-muted">{t('about.profileIntro')}</p>
-              <p className="text-muted mb-0">{t('about.profileApplications')}</p>
-            </div>
-            <div className="col-lg-5">
-              <dl className="mb-0">
-                {['founded', 'team', 'technicalTeam', 'address'].map((key) => (
-                  <div key={key} className="mb-4">
-                    <dt className="fw-bold mb-1">{t(`about.${key}`)}</dt>
-                    <dd className="text-muted mb-0">{t(`about.${key}Value`)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
+          <h2 id="profile-title" className="fw-bolder gradient-text mb-4">{t('about.profileTitle')}</h2>
+          <p className="lead text-muted">{t('about.profileIntro')}</p>
+          <p className="text-muted mb-0">{t('about.profileApplications')}</p>
+        </div>
+      </section>
+
+      <section className="py-5" id="company-credentials" aria-labelledby="credentials-title">
+        <div className="container px-5">
+          <h2 id="credentials-title" className="fw-bolder gradient-text mb-4">{isZh ? '公司资质' : 'Company credentials'}</h2>
+          <figure className="mb-0">
+            <a className="d-inline-block" href={businessLicense} target="_blank" rel="noreferrer">
+              <img className="license-preview" src={businessLicense} width="1948" height="2700" loading="lazy"
+                alt={isZh ? '查看营业执照副本大图' : 'View the full-size business license'} />
+            </a>
+            <figcaption className="mt-2">{isZh ? '营业执照（副本）' : 'Business license (duplicate)'}</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -117,53 +117,40 @@ export default function About() {
         </div>
       </section>
 
-      {/* Transition */}
-      <div className="section-transition-up"></div>
+      <div className="section-transition-up" aria-hidden="true" />
 
-      <section className="py-5">
-        <div className="container px-5 my-5">
-          <div className="row gx-5 align-items-center">
-            <div className="col-lg-6 order-first order-lg-last"><img className="img-fluid rounded mb-5 mb-lg-0" width="1200" height="900" loading="lazy" src={workshopPhotos.moldingShop.src} alt={workshopPhotos.moldingShop.title[isZh ? 'zh' : 'en']} style={{ borderRadius: 'var(--radius-lg)' }} /></div>
-            <div className="col-lg-6">
-              <h2 className="fw-bolder gradient-text">{t('about.equipment')}</h2>
-              <p className="lead fw-normal text-muted mb-4">{t('about.equipmentSubtitle')}</p>
-              <div className="mb-3">
-                <h6 className="fw-bold">{t('about.moldDept')}</h6>
-                <p className="text-muted">{t('about.moldDeptContent')}</p>
-              </div>
-              <div className="mb-3">
-                <h6 className="fw-bold">{t('about.injectionDept')}</h6>
-                <p className="text-muted">{t('about.injectionDeptContent')}</p>
-              </div>
-              <div className="mb-3">
-                <h6 className="fw-bold">{t('about.paintDept')}</h6>
-                <p className="text-muted">{t('about.paintDeptContent')}</p>
-              </div>
-              <div className="mb-3">
-                <h6 className="fw-bold">{t('about.assemblyShop')}</h6>
-                <p className="text-muted">{t('about.assemblyShopContent')}</p>
-              </div>
-              <div className="mb-3">
-                <h6 className="fw-bold">{t('about.testEquipment')}</h6>
-                <p className="text-muted">{t('about.testEquipmentContent')}</p>
-              </div>
-              <div className="mb-3">
-                <h6 className="fw-bold">{t('about.medicalShop')}</h6>
-                <p className="text-muted">{t('about.medicalShopContent')}</p>
-              </div>
+      <section className="py-5" id="company-equipment" aria-labelledby="equipment-title">
+        <div className="container px-4 px-md-5 my-5">
+          <div className="about-equipment-heading">
+            <div>
+              <h2 id="equipment-title" className="fw-bolder gradient-text">{t('about.equipment')}</h2>
+              <p className="text-muted mb-0">{t('about.equipmentSubtitle')}</p>
             </div>
+            <a className="about-workshop-photo" href={workshopPhotos.moldingShop.src} target="_blank" rel="noreferrer"
+              aria-label={isZh ? '查看注塑成型车间大图（新标签页）' : 'View full-size injection molding shop photo (new tab)'}>
+              <img width="1200" height="900" loading="lazy"
+                src={workshopPhotos.moldingShop.src} alt={workshopPhotos.moldingShop.title[isZh ? 'zh' : 'en']} />
+              <i className="bi bi-arrows-fullscreen" aria-hidden="true" />
+            </a>
           </div>
+          <dl className="about-equipment-list">
+            {['moldDept', 'injectionDept', 'medicalShop', 'paintDept', 'assemblyShop', 'testEquipment'].map((key) => (
+              <div key={key}>
+                <dt>{t(`about.${key}`)}</dt>
+                <dd className="text-muted">{t(`about.${key}Content`)}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* Transition */}
-      <div className="section-transition-down"></div>
+      <div className="section-transition-down" aria-hidden="true" />
 
       <section className="py-5 section-gradient-teal">
         <div className="container px-5 my-5">
           <div className="text-center mb-5">
             <h2 className="fw-bolder gradient-text">{t('about.productsAndApplications')}</h2>
-            <p className="lead fw-normal text-muted mb-5">{t('about.productsSubtitle')}</p>
+            <p className="lead fw-normal text-muted mb-0">{t('about.productsSubtitle')}</p>
           </div>
           <div className="row gx-5 row-cols-1 row-cols-sm-2 row-cols-xl-4 justify-content-center">
             {products.map((product, idx) => {
@@ -189,8 +176,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Transition */}
-      <div className="section-transition-up"></div>
+      <div className="section-transition-up" aria-hidden="true" />
 
       <section className="py-5">
         <div className="container px-5 my-5">
@@ -231,8 +217,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Transition */}
-      <div className="section-transition-down"></div>
+      <div className="section-transition-down" aria-hidden="true" />
 
       <section className="py-5 section-gradient-teal">
         <div className="container px-5 my-5">

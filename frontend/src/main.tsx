@@ -1,6 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './i18n'
+import '@fontsource-variable/dm-sans'
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/noto-sans-sc'
 import './styles.css'
 // Removed Vite default index.css to prevent layout overrides
 import './custom.css'

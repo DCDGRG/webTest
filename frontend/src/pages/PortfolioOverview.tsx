@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { productPhotos, workshopPhotos } from '../data/companyPhotos'
+import { productPhotos, workshopGroups } from '../data/companyPhotos'
 import PageHeader from '../components/PageHeader'
 import { isZhLocale } from '../utils/locale'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -88,10 +89,35 @@ const products: Product[] = [
   }
 ]
 
+const initialPhotoCount = 6
+const productCategories = [...new Map(productPhotos.map(({ category }) => [category.en, category])).values()]
+
+function ProductGrid({ photos, lang }: { photos: typeof productPhotos; lang: 'zh' | 'en' }) {
+  return (
+    <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+      {photos.map((photo) => (
+        <div className="col" key={photo.src}>
+          <figure className="gradient-card h-100 mb-0 overflow-hidden">
+            <img className="portfolio-sample" src={photo.src} alt={photo.title[lang]} loading="lazy" />
+            <figcaption className="p-3">
+              <span className="small text-muted">{photo.category[lang]}</span>
+              <h3 className="h5 fw-bold mt-1">{photo.title[lang]}</h3>
+              <p className="mb-0">{photo.caption[lang]}</p>
+            </figcaption>
+          </figure>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export default function PortfolioOverview() {
   const { t, i18n } = useTranslation()
   const isZh = isZhLocale(i18n.language)
   const lang = isZh ? 'zh' : 'en'
+
+  const [category, setCategory] = useState('')
+  const visiblePhotos = category ? productPhotos.filter((photo) => photo.category.en === category) : productPhotos
 
   usePageMeta(
     isZh ? '产品展示 | 上海奎星电子科技' : 'Products | Shanghai Kuixing Electronics',
@@ -128,21 +154,26 @@ export default function PortfolioOverview() {
 
       <section className="py-5" id="portfolio-grid">
         <div className="container px-5 my-5">
-          <h2 className="fw-bolder gradient-text mb-4">{isZh ? '产品实物' : 'Product samples'}</h2>
-          <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
-            {productPhotos.map((photo) => (
-              <div className="col" key={photo.src}>
-                <figure className="gradient-card h-100 mb-0 overflow-hidden">
-                  <img className="portfolio-sample" src={photo.src} alt={photo.title[lang]} loading="lazy" />
-                  <figcaption className="p-3">
-                    <span className="small text-muted">{photo.category[lang]}</span>
-                    <h3 className="h5 fw-bold mt-1">{photo.title[lang]}</h3>
-                    <p className="mb-0">{photo.caption[lang]}</p>
-                  </figcaption>
-                </figure>
-              </div>
-            ))}
+          <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <h2 className="fw-bolder gradient-text mb-0">{isZh ? '产品实物' : 'Product samples'}</h2>
+            <select className="form-select w-auto" value={category}
+              aria-label={isZh ? '按产品类别筛选' : 'Filter by product category'}
+              onChange={(event) => setCategory(event.target.value)}>
+              <option value="">{isZh ? '全部类别' : 'All categories'}</option>
+              {productCategories.map((item) => <option key={item.en} value={item.en}>{item[lang]}</option>)}
+            </select>
           </div>
+          <ProductGrid photos={visiblePhotos.slice(0, initialPhotoCount)} lang={lang} />
+          {visiblePhotos.length > initialPhotoCount && (
+            <details key={category} className="portfolio-more mt-4">
+              <summary>
+                <span className="when-closed">{isZh ? `查看更多（${visiblePhotos.length - initialPhotoCount} 件）` : `View more (${visiblePhotos.length - initialPhotoCount} products)`}</span>
+                <span className="when-open">{isZh ? '收起更多产品' : 'Show fewer products'}</span>
+                <i className="bi bi-chevron-down" aria-hidden="true" />
+              </summary>
+              <ProductGrid photos={visiblePhotos.slice(initialPhotoCount)} lang={lang} />
+            </details>
+          )}
           <details className="mt-4">
             <summary className="fw-bold py-2">{isZh ? '产品与加工服务参考价' : 'Product and service reference prices'}</summary>
             <table className="table mt-2">
@@ -170,19 +201,22 @@ export default function PortfolioOverview() {
       <section className="py-5 section-gradient-teal" id="portfolio-detail">
         <div className="container px-5">
           <h2 className="fw-bolder gradient-text mb-4">{isZh ? '车间实拍' : 'Inside our workshops'}</h2>
-          <div className="row row-cols-1 row-cols-md-2 g-4">
-            {Object.values(workshopPhotos).map((photo) => (
-              <div className="col" key={photo.src}>
-                <figure className="mb-0">
-                  <img className="w-100 h-auto rounded-3" width="1200" height="900" src={photo.src} alt={photo.title[lang]} loading="lazy" />
-                  <figcaption className="mt-3">
-                    <h3 className="h5 fw-bold">{photo.title[lang]}</h3>
-                    <p>{photo.caption[lang]}</p>
-                  </figcaption>
-                </figure>
+          {workshopGroups.map((group) => (
+            <section className="mb-5" key={group.title.en}>
+              <h3 className="h4 mb-3">{group.title[lang]}</h3>
+              <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+                {group.photos.map((photo) => (
+                  <figure className="col mb-0" key={photo.src}>
+                    <img className="workshop-sample rounded-3" src={photo.src} alt={photo.title[lang]} loading="lazy" />
+                    <figcaption className="mt-3">
+                      <h4 className="h5 fw-bold">{photo.title[lang]}</h4>
+                      <p>{photo.caption[lang]}</p>
+                    </figcaption>
+                  </figure>
+                ))}
               </div>
-            ))}
-          </div>
+            </section>
+          ))}
         </div>
       </section>
 

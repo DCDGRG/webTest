@@ -66,36 +66,81 @@
   border-color: var(--accent-color) !important;
 }
 
-/* 警告按钮样式 */
-.btn-warning {
-  background-color: #F39C12 !important;
-  border-color: #F39C12 !important;
+/* CTA and warning buttons share a flat, non-luminous interaction. */
+:root {
+  --action-fill: #236559;
+  --action-hover: #194e45;
+  --action-ink: #fff;
+}
+
+[data-bs-theme="dark"] {
+  --action-fill: #a5cfbf;
+  --action-hover: #c1dfd3;
+  --action-ink: #142f28;
+}
+
+:is(.btn-cta-primary, .btn-cta, .btn-warning, .btn-outline-warning) {
+  --bs-btn-active-bg: var(--action-hover);
+  --bs-btn-active-border-color: var(--action-hover);
+  --bs-btn-active-color: var(--action-ink);
+  --bs-btn-disabled-bg: var(--action-fill);
+  --bs-btn-disabled-border-color: var(--action-fill);
+  --bs-btn-disabled-color: var(--action-ink);
+  background: var(--action-fill);
+  border: 1px solid var(--action-fill);
+  color: var(--action-ink);
+  box-shadow: none;
+  font-weight: 600;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn-outline-warning {
-  color: #F39C12 !important;
-  border-color: #F39C12 !important;
+  color: var(--action-fill);
+  background: transparent;
 }
 
-.btn-outline-warning:hover {
-  background-color: #F39C12 !important;
-  color: white !important;
+@media (hover: hover) {
+  :is(.btn-cta-primary, .btn-cta, .btn-warning, .btn-outline-warning):hover:not(:disabled, .disabled) {
+    background: var(--action-hover);
+    border-color: var(--action-hover);
+    color: var(--action-ink);
+    text-decoration: none;
+  }
 }
 
-/* CTA 按钮样式 - 使用醒目的琥珀色 */
-.btn-cta {
-  background-color: var(--accent-amber) !important;
-  border-color: var(--accent-amber) !important;
-  color: white !important;
-  font-weight: 600;
+:is(.btn-cta-primary, .btn-cta, .btn-warning, .btn-outline-warning):active:not(:disabled, .disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
-.btn-cta:hover {
-  background-color: var(--accent-amber-hover) !important;
-  border-color: var(--accent-amber-hover) !important;
-  color: white !important;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+:is(.btn-cta-primary, .btn-cta, .btn-warning, .btn-outline-warning):focus-visible {
+  outline: 2px solid var(--action-fill) !important;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+:is(.btn-cta-primary, .btn-cta, .btn-warning, .btn-outline-warning):is(:disabled, .disabled) {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+:is(.homepage-hero, .page-shell-hero, .final-cta-section) .btn-cta-primary:focus-visible {
+  outline-color: #e4f4ec !important;
+}
+
+/* Suppress the generic button sweep and animated link underline. */
+:root :is(.btn-cta-primary, .btn-cta, .btn-warning, .btn-outline-warning)::before,
+:root :is(.btn-cta-primary, .btn-cta, .btn-warning, .btn-outline-warning)::after {
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn-cta-primary, .btn-cta, .btn-warning, .btn-outline-warning) {
+    transition: none;
+  }
+  :is(.btn-cta-primary, .btn-cta, .btn-warning, .btn-outline-warning):active:not(:disabled, .disabled) {
+    transform: none;
+  }
 }
 
 /* 链接颜色 - 使用优雅的蓝绿色 */

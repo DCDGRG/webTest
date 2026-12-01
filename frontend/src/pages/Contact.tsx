@@ -146,12 +146,12 @@ export default function Contact() {
             <aside className="quote-sidebar">
               <p className="section-kicker">{isZh ? '项目沟通' : 'Project Intake'}</p>
               <h2>
-                {isZh ? '先把项目背景、材料方向和交付要求说明清楚。' : 'Start with the project background, material direction, and delivery requirements.'}
+                {isZh ? '从零件用途谈起' : 'What will your part be used for?'}
               </h2>
               <p>
                 {isZh
-                  ? '我们会根据这些信息判断工艺路径、打样安排和后续沟通方式，便于尽快进入评估。'
-                  : 'These details help us judge the process path, sample plan, and follow-up workflow before formal review starts.'}
+                  ? '告诉我们零件用在哪里、需要多少件，以及希望何时交付。我们会结合这些需求，与您讨论选材、加工方式和打样安排。'
+                  : 'Tell us how the part will be used, how many you need, and when you need them. With those details, we can discuss suitable materials, manufacturing options, and sampling with you.'}
               </p>
 
               <div className="quote-sidebar-steps">

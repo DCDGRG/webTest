@@ -340,7 +340,9 @@ function HomePage() {
     'Smart home'
   ]
 
-  const heroHeadline = isZh ? '精密模具与特种塑料加工' : 'Precision Tooling & Custom Plastic Parts'
+  const heroHeadline = isZh
+    ? <><span>精密模具与</span><wbr /><span>特种塑料加工</span></>
+    : 'Precision Tooling & Custom Plastic Parts'
   const heroIntro = isZh
     ? '专注 PEEK、PEI、PPSU 等材料加工，提供模具设计、注塑成型、表面处理与组装服务，服务分析仪器、医疗器械及汽车零部件等领域。'
     : 'Custom processing in PEEK, PEI, PPSU and other engineering plastics, with integrated tooling, molding, finishing and assembly for analytical instruments, medical devices and automotive parts.'
@@ -598,34 +600,39 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="final-cta-section">
+      <section id="project-evaluation" className="final-cta-section">
         <div className="container px-4 px-lg-5">
           <div className="final-cta-inner manufacturing-inquiry">
             <div className="manufacturing-inquiry-copy">
-              <p className="section-kicker">{isZh ? '项目评估' : 'Project Evaluation'}</p>
-              <h2 className="final-cta-title">
-                {isZh ? '告诉我们零件用途与加工需求，一起讨论制造方案。' : 'Tell us about your part and processing needs to discuss a manufacturing plan.'}
-              </h2>
+              <p className="section-kicker">{isZh ? '项目评估' : 'Project evaluation'}</p>
+              <h2 className="final-cta-title">{isZh ? '讨论零件制造方案' : 'Plan your part with us'}</h2>
               <p className="manufacturing-inquiry-text">
                 {isZh
-                  ? '适合前期选材、模具评审、打样安排和量产可行性判断。'
-                  : 'Useful for material selection, tooling review, sampling plans, and production feasibility.'}
+                  ? '告诉我们零件的用途和加工要求，便于评估选材、模具、打样和量产方案。'
+                  : 'Share how your part will be used so we can review materials, tooling, sampling and production options.'}
               </p>
             </div>
-            <div className="manufacturing-inquiry-side">
-              <div className="manufacturing-inquiry-list">
-                <div>{isZh ? '说明关键尺寸；如有图纸，可在后续沟通中提供' : 'Describe key dimensions; drawings can be shared during follow-up'}</div>
-                <div>{isZh ? '说明材料方向、外观要求和用途' : 'Include material targets, cosmetic requirements, and application use'}</div>
-                <div>{isZh ? '补充预计批量、交期和验证节点' : 'Add expected volume, lead time, and validation timing'}</div>
+            <dl className="manufacturing-inquiry-list">
+              <div>
+                <dt>{isZh ? '尺寸与图纸' : 'Dimensions'}</dt>
+                <dd>{isZh ? '提供关键尺寸，图纸可在后续沟通时补充。' : 'Include key dimensions. Drawings can follow later.'}</dd>
               </div>
-              <div className="final-cta-actions">
+              <div>
+                <dt>{isZh ? '材料与外观' : 'Materials'}</dt>
+                <dd>{isZh ? '说明材料偏好、外观要求和使用场景。' : 'Describe material preferences, finish and intended use.'}</dd>
+              </div>
+              <div>
+                <dt>{isZh ? '批量与交期' : 'Production'}</dt>
+                <dd>{isZh ? '注明预计批量、交付时间和验证节点。' : 'Include expected volume, delivery dates and validation milestones.'}</dd>
+              </div>
+            </dl>
+            <div className="final-cta-actions">
               <Link className="btn-cta-primary" to="/contact">
                 {isZh ? '提交项目需求' : 'Submit Project Brief'}
               </Link>
               <Link className="final-cta-link" to="/pricing">
-                {isZh ? '查看制造能力' : 'Review Capabilities'} <i className="bi bi-arrow-right"></i>
+                {isZh ? '查看制造能力' : 'Review Capabilities'} <i className="bi bi-arrow-right" aria-hidden="true"></i>
               </Link>
-            </div>
             </div>
           </div>
         </div>

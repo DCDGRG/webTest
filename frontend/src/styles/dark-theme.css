@@ -6,6 +6,7 @@
   /* Override Design Tokens for Dark Mode */
   --bs-body-bg: #0f1419;
   --bs-body-color: #e7e9ea;
+  --card-copy-color: #a8d8bd;
   --bs-secondary-bg: #1a1f26;
   --bs-tertiary-bg: #252d38;
 
@@ -22,7 +23,7 @@
   --light-mint: #2a3a3a;
   --pale-mint: #1e2a2a;
   --text-primary: #e7e9ea;
-  --text-secondary: #8b98a5;
+  --text-secondary: #adb9c4;
   --accent-amber: #F59E0B;
   --accent-amber-hover: #FBBF24;
 }
@@ -30,6 +31,7 @@
 /* Base page background: keep the body dark so any transparent
    section/hero transition reveals dark, never a white flash. */
 [data-bs-theme="dark"] body {
+  color: var(--bs-body-color);
   background: #0f1419;
 }
 
@@ -372,7 +374,7 @@
 }
 
 [data-bs-theme="dark"] .text-muted {
-  color: #8b98a5 !important;
+  color: var(--text-secondary) !important;
 }
 
 [data-bs-theme="dark"] .link-dark {
@@ -472,6 +474,7 @@
   border-top-color: #2a3540;
 }
 
+[data-bs-theme="dark"] .manufacturing-inquiry-list dd,
 [data-bs-theme="dark"] .manufacturing-inquiry-text {
   color: rgba(231, 233, 234, 0.7);
 }
@@ -604,15 +607,6 @@
 /* ========================================
    CTA BUTTONS - Dark Mode
    ======================================== */
-
-[data-bs-theme="dark"] .btn-cta-primary {
-  background: linear-gradient(135deg, var(--accent-amber), #E67E22);
-  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
-}
-
-[data-bs-theme="dark"] .btn-cta-primary:hover {
-  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
-}
 
 [data-bs-theme="dark"] .btn-cta-secondary {
   border-color: rgba(255, 255, 255, 0.5);
@@ -784,7 +778,6 @@
 
 [data-bs-theme="dark"] .capability-overview-stat,
 [data-bs-theme="dark"] .capability-band-badge,
-[data-bs-theme="dark"] .quote-promo-shell,
 [data-bs-theme="dark"] .quote-sidebar {
   background: rgba(24, 31, 37, 0.92);
 }
@@ -890,28 +883,19 @@
   border-color: #2a3540;
 }
 
-[data-bs-theme="dark"] .gradient-card h1,
-[data-bs-theme="dark"] .gradient-card h2,
-[data-bs-theme="dark"] .gradient-card h3,
-[data-bs-theme="dark"] .gradient-card h4,
-[data-bs-theme="dark"] .gradient-card h5,
-[data-bs-theme="dark"] .gradient-card h6,
-[data-bs-theme="dark"] .gradient-card .h1,
-[data-bs-theme="dark"] .gradient-card .h2,
-[data-bs-theme="dark"] .gradient-card .h3,
-[data-bs-theme="dark"] .gradient-card .h4,
-[data-bs-theme="dark"] .gradient-card .h5,
-[data-bs-theme="dark"] .gradient-card .h6 {
-  color: #e7e9ea;
+[data-bs-theme="dark"] .gradient-card :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, p),
+[data-bs-theme="dark"] .showcase-body :is(h3, p) {
+  color: var(--card-copy-color);
+}
+
+/* Bootstrap's muted utility also appears on some card descriptions. */
+[data-bs-theme="dark"] .gradient-card p.text-muted {
+  color: var(--card-copy-color) !important;
 }
 
 [data-bs-theme="dark"] .gradient-card:hover {
   box-shadow: var(--shadow-lg);
   border-color: rgba(91, 181, 166, 0.2);
-}
-
-[data-bs-theme="dark"] .gradient-card::before {
-  background: linear-gradient(90deg, var(--primary-teal), var(--secondary-teal));
 }
 
 /* ========================================
@@ -1014,49 +998,38 @@
    MANUFACTURING PAGE - DARK MODE
    ======================================== */
 
+[data-bs-theme="dark"] .capability-module-index,
+[data-bs-theme="dark"] .material-guide dt {
+  color: var(--card-copy-color);
+}
+
 [data-bs-theme="dark"] .manufacturing-section-muted {
   background: rgba(24, 36, 35, 0.62);
 }
 
-[data-bs-theme="dark"] .manufacturing-proof-grid,
 [data-bs-theme="dark"] .capability-module-list,
 [data-bs-theme="dark"] .capability-module-row,
 [data-bs-theme="dark"] .industry-fit-item,
-[data-bs-theme="dark"] .delivery-assurance-item,
-[data-bs-theme="dark"] .material-reference-item,
-[data-bs-theme="dark"] .equipment-material-block,
-[data-bs-theme="dark"] .equipment-material-item {
+[data-bs-theme="dark"] .delivery-assurance-item {
   border-color: rgba(143, 167, 163, 0.14);
 }
 
-[data-bs-theme="dark"] .manufacturing-proof-item,
-[data-bs-theme="dark"] .equipment-material-block {
-  background: rgba(23, 31, 30, 0.72);
-}
-
-[data-bs-theme="dark"] .manufacturing-proof-item strong,
 [data-bs-theme="dark"] .process-flow-number,
 [data-bs-theme="dark"] .capability-module-point i {
   color: #9db8b3;
 }
 
-[data-bs-theme="dark"] .manufacturing-proof-item span,
 [data-bs-theme="dark"] .capability-module-copy h3,
 [data-bs-theme="dark"] .process-flow-step h3,
-[data-bs-theme="dark"] .equipment-material-block h3,
 [data-bs-theme="dark"] .industry-fit-item h3,
-[data-bs-theme="dark"] .delivery-assurance-item h3,
-[data-bs-theme="dark"] .equipment-material-item span,
-[data-bs-theme="dark"] .material-reference-item strong {
+[data-bs-theme="dark"] .delivery-assurance-item h3 {
   color: #edf1ed;
 }
 
-[data-bs-theme="dark"] .manufacturing-proof-item p,
 [data-bs-theme="dark"] .capability-module-copy p,
 [data-bs-theme="dark"] .process-flow-step p,
 [data-bs-theme="dark"] .industry-fit-item p,
-[data-bs-theme="dark"] .delivery-assurance-item p,
-[data-bs-theme="dark"] .material-reference-item p {
+[data-bs-theme="dark"] .delivery-assurance-item p {
   color: #a3afaa;
 }
 
@@ -1065,5 +1038,9 @@
 }
 
 [data-bs-theme="dark"] .manufacturing-cta-shell {
-  background: #16211f;
+  background: #1b232b;
+  border-color: #34424b;
 }
+
+[data-bs-theme="dark"] .intake-copy h2 { color: var(--card-copy-color); }
+[data-bs-theme="dark"] .intake-copy p { color: #c4d0cb; }
