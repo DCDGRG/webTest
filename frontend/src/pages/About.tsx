@@ -81,7 +81,7 @@ export default function About() {
         <div className="container px-5">
           <h2 id="credentials-title" className="fw-bolder gradient-text mb-4">{isZh ? '公司资质' : 'Company credentials'}</h2>
           <figure className="mb-0">
-            <a className="d-inline-block" href={businessLicense} target="_blank" rel="noreferrer">
+            <a className="license-link" href={businessLicense} target="_blank" rel="noreferrer">
               <img className="license-preview" src={businessLicense} width="1948" height="2700" loading="lazy"
                 alt={isZh ? '查看营业执照副本大图' : 'View the full-size business license'} />
             </a>

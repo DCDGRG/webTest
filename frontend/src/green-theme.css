@@ -124,7 +124,7 @@
   cursor: not-allowed;
 }
 
-:is(.homepage-hero, .page-shell-hero, .final-cta-section) .btn-cta-primary:focus-visible {
+:is(.homepage-hero, .page-shell-hero) .btn-cta-primary:focus-visible {
   outline-color: #e4f4ec !important;
 }
 

@@ -402,8 +402,7 @@
   color: #e7e9ea;
 }
 
-[data-bs-theme="dark"] .detail-section,
-[data-bs-theme="dark"] .final-cta-section {
+[data-bs-theme="dark"] .detail-section {
   background: linear-gradient(180deg, #0f1419 0%, #10161b 100%);
 }
 
@@ -423,65 +422,17 @@
   color: var(--secondary-teal);
 }
 
-[data-bs-theme="dark"] .industrial-proof-section {
-  background: linear-gradient(180deg, #10161c 0%, #0f1419 100%);
-}
-
-[data-bs-theme="dark"] .showcase-card {
-  background: #161d24;
-  box-shadow: var(--shadow-lg);
-}
-
-[data-bs-theme="dark"] .applications-link {
-  color: #8bd3c6;
-}
-
-[data-bs-theme="dark"] .proof-band {
-  border-top-color: #2a3540;
-  border-left-color: #2a3540;
-}
-
-[data-bs-theme="dark"] .proof-band-item {
-  background: rgba(255, 255, 255, 0.03);
-  border-right-color: #2a3540;
-  border-bottom-color: #2a3540;
-}
-
-[data-bs-theme="dark"] .proof-band-item h3 {
-  color: #e7e9ea;
-}
-
-[data-bs-theme="dark"] .proof-band-item p {
-  color: rgba(231, 233, 234, 0.68);
-}
-
 [data-bs-theme="dark"] .process-item {
   border-top-color: #2a3540;
 }
 
 [data-bs-theme="dark"] .process-item p,
-[data-bs-theme="dark"] .final-cta-title,
-[data-bs-theme="dark"] .final-cta-link,
 [data-bs-theme="dark"] .sector-list span {
   color: #e7e9ea;
 }
 
 [data-bs-theme="dark"] .sector-list span {
   background: rgba(91, 181, 166, 0.12);
-}
-
-[data-bs-theme="dark"] .final-cta-inner {
-  border-top-color: #2a3540;
-}
-
-[data-bs-theme="dark"] .manufacturing-inquiry-list dd,
-[data-bs-theme="dark"] .manufacturing-inquiry-text {
-  color: rgba(231, 233, 234, 0.7);
-}
-
-[data-bs-theme="dark"] .manufacturing-inquiry-list div {
-  color: #e7e9ea;
-  border-bottom-color: #2a3540;
 }
 
 /* ========================================
@@ -883,8 +834,7 @@
   border-color: #2a3540;
 }
 
-[data-bs-theme="dark"] .gradient-card :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, p),
-[data-bs-theme="dark"] .showcase-body :is(h3, p) {
+[data-bs-theme="dark"] .gradient-card :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, p) {
   color: var(--card-copy-color);
 }
 

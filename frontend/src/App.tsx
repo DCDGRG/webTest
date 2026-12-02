@@ -357,58 +357,16 @@ function HomePage() {
     { label: 'Environment', value: 'Class 100K cleanroom' }
   ]
 
-  const applications = [
-    {
-      photo: automotiveHousing,
-      title: isZh ? '汽车零部件' : 'Automotive components',
-      description: isZh ? '为壳体、面框等零件提供模具开发、注塑成型、喷漆和印刷。' : 'Toolmaking, injection molding, painting and printing for housings and trim bezels.',
-      metric: isZh ? '50–800 吨' : '50–800 t',
-      metricLabel: isZh ? '注塑机锁模力' : 'Press clamping force'
-    },
-    {
-      photo: medicalPanelHousing,
-      title: isZh ? '医疗器械配件' : 'Medical device components',
-      description: isZh ? '加工设备外壳、器械手柄等塑料件，可按洁净要求安排注塑生产。' : 'Molded equipment housings and instrument handles, with cleanroom production available.',
-      metric: isZh ? '10 万级' : 'Class 100K',
-      metricLabel: isZh ? '注塑车间洁净等级' : 'Molding cleanroom rating'
-    }
-  ]
-
-  const proofBand = isZh ? [
-    {
-      title: '2005 年 8 月成立',
-      description: '深耕精密模具与塑料加工，衔接模具、成型、表面处理和组装。'
-    },
-    {
-      title: '100 多名员工',
-      description: '其中技术骨干 40 多名，支撑模具开发、生产与技术沟通。'
-    },
-    {
-      title: 'ISO 质量体系',
-      description: '通过 ISO 9001:2015、IATF 16949:2016 与 ISO 13485:2016 认证。'
-    },
-    {
-      title: '10 万级洁净制造',
-      description: '配备医疗配件无尘注塑车间，支持有洁净生产要求的零件加工。'
-    }
-  ] : [
-    {
-      title: 'Established in August 2005',
-      description: 'Experience in precision tooling and plastic processing connects molding, finishing and assembly.'
-    },
-    {
-      title: 'Over 100 employees',
-      description: 'More than 40 core technical staff support tooling, production and technical coordination.'
-    },
-    {
-      title: 'ISO quality systems',
-      description: 'Certified to ISO 9001:2015, IATF 16949:2016 and ISO 13485:2016.'
-    },
-    {
-      title: 'Class 100K clean manufacturing',
-      description: 'A dedicated medical component molding cleanroom supports parts requiring a controlled production environment.'
-    }
-  ]
+  const [sampleType, setSampleType] = useState<'automotive' | 'medical'>('automotive')
+  const lang = isZh ? 'zh' : 'en'
+  const sample = sampleType === 'automotive' ? automotiveHousing : medicalPanelHousing
+  const sampleNote = sampleType === 'automotive'
+    ? (isZh
+        ? '开模前，我们会对照装配图核对安装孔的位置，再结合壳体壁厚检查加强筋的尺寸。'
+        : 'Before cutting the mold, we check the hole positions against the assembly drawing and review the rib dimensions alongside the housing wall thickness.')
+    : (isZh
+        ? '面板开口要与内部组件对齐。评审时一起核对开口尺寸、按键位置和外观要求。有洁净要求的配件可安排在 10 万级车间注塑。'
+        : 'Panel openings need to align with the components inside. We review cutout dimensions, control positions and finish together. Parts that require clean molding can run in our Class 100K workshop.')
 
   return (
     <>
@@ -556,83 +514,51 @@ function HomePage() {
         </div>
       </section>
 
-      <div className="section-divider-gradient"></div>
-
-      <section id="applications" className="industrial-proof-section py-5">
+      <section id="applications" className="part-samples" aria-labelledby="sample-heading">
         <div className="container px-4 px-lg-5">
-          <header className="applications-heading">
-            <div>
-              <p className="section-kicker">{isZh ? '应用领域' : 'Applications'}</p>
-              <h2 className="section-title mb-0">{isZh ? '汽车与医疗塑料零件' : 'Automotive and medical plastic parts'}</h2>
+          <header className="part-samples-heading">
+            <h2 id="sample-heading">{isZh ? '汽车与医疗注塑件' : 'Automotive and medical parts'}</h2>
+            <div className="sample-picker" role="group" aria-label={isZh ? '选择应用领域' : 'Choose an application'}>
+              {(['automotive', 'medical'] as const).map((type) => (
+                <button type="button" key={type} aria-pressed={type === sampleType} aria-controls="sample-detail"
+                  onClick={() => setSampleType(type)}>
+                  {(type === 'automotive' ? automotiveHousing : medicalPanelHousing).category[lang]}
+                </button>
+              ))}
             </div>
-            <Link className="applications-link" to="/portfolio-overview#portfolio-grid">
-              {isZh ? '查看产品实物' : 'View product samples'}
-              <i className="bi bi-arrow-right" aria-hidden="true" />
-            </Link>
           </header>
 
-          <div className="showcase-grid">
-            {applications.map((item) => (
-              <article key={item.photo.src} className="showcase-card">
-                <figure className="showcase-media">
-                  <img src={item.photo.src} alt={item.photo.title[isZh ? 'zh' : 'en']} loading="lazy" />
-                </figure>
-                <div className="showcase-body">
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                  <dl className="showcase-metric">
-                    <dt>{item.metricLabel}</dt>
-                    <dd>{item.metric}</dd>
-                  </dl>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="proof-band">
-            {proofBand.map((item) => (
-              <article key={item.title} className="proof-band-item">
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            ))}
+          <div className="sample-detail" id="sample-detail">
+            <div className="sample-photo">
+              <img src={sample.src} alt={sample.title[lang]} loading="lazy" />
+            </div>
+            <div className="sample-notes">
+              <div aria-live="polite" aria-atomic="true">
+                <h3>{sample.title[lang]}</h3>
+                <p>{sample.caption[lang]}</p>
+                <p>{sampleNote}</p>
+              </div>
+              <Link className="sample-catalog-link" to="/portfolio-overview#portfolio-grid">
+                <i className="bi bi-images" aria-hidden="true" />
+                {isZh ? '浏览全部产品实拍' : 'Browse all product photos'}
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="project-evaluation" className="final-cta-section">
+      <section id="project-evaluation" className="project-enquiry" aria-labelledby="enquiry-heading">
         <div className="container px-4 px-lg-5">
-          <div className="final-cta-inner manufacturing-inquiry">
-            <div className="manufacturing-inquiry-copy">
-              <p className="section-kicker">{isZh ? '项目评估' : 'Project evaluation'}</p>
-              <h2 className="final-cta-title">{isZh ? '讨论零件制造方案' : 'Plan your part with us'}</h2>
-              <p className="manufacturing-inquiry-text">
-                {isZh
-                  ? '告诉我们零件的用途和加工要求，便于评估选材、模具、打样和量产方案。'
-                  : 'Share how your part will be used so we can review materials, tooling, sampling and production options.'}
-              </p>
+          <div className="enquiry-layout">
+            <div>
+              <h2 id="enquiry-heading">{isZh ? '聊聊您要做的零件' : 'Tell us about your part'}</h2>
+              <p>{isZh
+                ? '零件用在哪里？首批大约做多少件？从这两点说起就好。图纸可以稍后补充，再一起核对关键尺寸、材料和交期。'
+                : 'What will the part be used for, and how many do you need in the first run? Start there. Drawings can follow when we discuss dimensions, materials and delivery.'}</p>
             </div>
-            <dl className="manufacturing-inquiry-list">
-              <div>
-                <dt>{isZh ? '尺寸与图纸' : 'Dimensions'}</dt>
-                <dd>{isZh ? '提供关键尺寸，图纸可在后续沟通时补充。' : 'Include key dimensions. Drawings can follow later.'}</dd>
-              </div>
-              <div>
-                <dt>{isZh ? '材料与外观' : 'Materials'}</dt>
-                <dd>{isZh ? '说明材料偏好、外观要求和使用场景。' : 'Describe material preferences, finish and intended use.'}</dd>
-              </div>
-              <div>
-                <dt>{isZh ? '批量与交期' : 'Production'}</dt>
-                <dd>{isZh ? '注明预计批量、交付时间和验证节点。' : 'Include expected volume, delivery dates and validation milestones.'}</dd>
-              </div>
-            </dl>
-            <div className="final-cta-actions">
-              <Link className="btn-cta-primary" to="/contact">
-                {isZh ? '提交项目需求' : 'Submit Project Brief'}
-              </Link>
-              <Link className="final-cta-link" to="/pricing">
-                {isZh ? '查看制造能力' : 'Review Capabilities'} <i className="bi bi-arrow-right" aria-hidden="true"></i>
-              </Link>
+            <div className="enquiry-actions">
+              <Link className="btn-cta-primary" to="/contact">{isZh ? '联系项目团队' : 'Contact the project team'}</Link>
+              <Link className="sample-catalog-link" to="/pricing">{isZh ? '查看制造能力' : 'Explore our capabilities'}</Link>
             </div>
           </div>
         </div>
