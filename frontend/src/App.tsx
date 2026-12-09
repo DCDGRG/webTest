@@ -471,7 +471,7 @@ function HomePage() {
               <div className="detail-image-wrap">
                 <img
                   className="detail-image"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe_pVGlGuGi9Dx6Eoy5hEq8NuGhBy8IBtjIaDL6zlqWQe7cW5BuTIT-0P_mP8cENnx70EuEJMuMNjLB_-Ic0uRKbi5_KtgsKXpuYlQd5O2QtZOVg0qKkVbvpkNSbcnOA7XSb_QSgAz7sO5X1FIw-wm623O6MbGXG-kSA9Mw7NFMgpjSffyBothT4Ng-j-2IBOgk2pmTrDJYt3K-27YQrKgyz4HtFAYytxNsGWkVY32saoxy7AT2GJN2lSLfCEGukswOjsXn4UBCESa"
+                  src="https://img.dawener.com/shkx-home-manufacturing-eea56349e761.png"
                   alt={isZh ? '精密制造流程' : 'Precision manufacturing process'}
                 />
                 <div className="detail-image-badge">
