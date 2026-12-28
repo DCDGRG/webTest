@@ -9,7 +9,7 @@
     "source_name": "搜狐网",
     "category": "industry",
     "image_url": null,
-    "created_at": "2026-12-27T00:45:43.496Z"
+    "created_at": "2026-12-28T01:04:31.432Z"
   },
   {
     "id": "rss-1fbg064",
@@ -21,7 +21,7 @@
     "source_name": "雪球",
     "category": "technical",
     "image_url": null,
-    "created_at": "2026-12-27T00:45:43.546Z"
+    "created_at": "2026-12-28T01:04:31.516Z"
   },
   {
     "id": "rss-vycsdq",
@@ -33,7 +33,7 @@
     "source_name": "搜狐网",
     "category": "technical",
     "image_url": null,
-    "created_at": "2026-12-27T00:45:43.469Z"
+    "created_at": "2026-12-28T01:04:31.415Z"
   },
   {
     "id": "rss-1izom7v",
@@ -45,7 +45,7 @@
     "source_name": "中财网",
     "category": "industry",
     "image_url": null,
-    "created_at": "2026-12-27T00:45:43.543Z"
+    "created_at": "2026-12-28T01:04:31.577Z"
   },
   {
     "id": "rss-4nqzee",
@@ -57,19 +57,7 @@
     "source_name": "大河财立方",
     "category": "industry",
     "image_url": null,
-    "created_at": "2026-12-27T00:45:43.543Z"
-  },
-  {
-    "id": "rss-1l11jqi",
-    "title": "金山区成立“AI+新材料”创新联合体，十项技术需求“揭榜挂帅”",
-    "summary": "",
-    "content": null,
-    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE45V2VOT2VtTWg5dnE1WHU0cHc4eU9jVzU1VmhiS3RRbGtQTTNrTVdqZGlpeGc2UVpjVlgwVXhOZDU0WWxFZFdNdUdUOUpMRmJybzlPeHl2emZ1ZDI2cVN2ZjQyUWhsc3hlS0t5aGp4RUN6c0pSN1pRQlBTODVWNDA?oc=5",
-    "published_at": "2026-12-23T14:33:41.000Z",
-    "source_name": "新浪网",
-    "category": "technical",
-    "image_url": null,
-    "created_at": "2026-12-27T00:45:43.546Z"
+    "created_at": "2026-12-28T01:04:31.577Z"
   },
   {
     "id": "rss-ql3uvv",
@@ -81,11 +69,23 @@
     "source_name": "微博",
     "category": "industry",
     "image_url": null,
-    "created_at": "2026-12-27T00:45:43.496Z"
+    "created_at": "2026-12-28T01:04:31.432Z"
+  },
+  {
+    "id": "rss-1nfrlti",
+    "title": "把AI做成标准件，广东上市公司牵引产业链升级",
+    "summary": "",
+    "content": null,
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE55OTBuNm8yRlVxbGxIdVdKQTdDc3ZFVmJXOWNZSUN6VU1qSXlZUUFIM19ObWtxSWxObzdOYlBCejRhV1NGVmR2b0JFM0RPc0w3WG4wb2p3?oc=5",
+    "published_at": "2026-12-22T09:58:22.000Z",
+    "source_name": "QQ News",
+    "category": "technical",
+    "image_url": null,
+    "created_at": "2026-12-28T01:04:31.461Z"
   },
   {
     "id": "rss-4hqypr",
-    "title": "把AI做成标准件，广东上市公司牵引产业链升级",
+    "title": "广东AI生态二次分工：上市公司新能力链式外溢",
     "summary": "",
     "content": null,
     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPRUc3MmtoT2tfbHo3SF9rSWpGSkRFdE1RV1N1LWx6bWo0XzlkaFBCRUVuSnF5d0JNWkpVRm5GSW1OTEJJNWZpNjhFOTljeGJCQ2w2ZURPRmNfcDVfRXlBZFBMSk4zeEMxcVhJLXV5YTd3YUZMajYtRnU5S1pscjhZdmxsb1hHeTlPcVFPVw?oc=5",
@@ -93,7 +93,7 @@
     "source_name": "21财经",
     "category": "industry",
     "image_url": null,
-    "created_at": "2026-12-27T00:45:43.496Z"
+    "created_at": "2026-12-28T01:04:31.432Z"
   },
   {
     "id": "rss-tszqvi",
@@ -105,7 +105,7 @@
     "source_name": "证券之星",
     "category": "industry",
     "image_url": null,
-    "created_at": "2026-12-27T00:45:43.496Z"
+    "created_at": "2026-12-28T01:04:31.432Z"
   },
   {
     "id": "rss-11qe30y",
@@ -117,7 +117,7 @@
     "source_name": "荣格工业传媒",
     "category": "technical",
     "image_url": null,
-    "created_at": "2026-12-27T00:45:43.546Z"
+    "created_at": "2026-12-28T01:04:31.516Z"
   },
   {
     "id": "rss-1xka67o",
@@ -129,31 +129,19 @@
     "source_name": "QQ News",
     "category": "technical",
     "image_url": null,
-    "created_at": "2026-12-27T00:45:43.469Z"
+    "created_at": "2026-12-28T01:04:31.415Z"
   },
   {
-    "id": "rss-qnu4zu",
-    "title": "记者探访颐工材料智能工厂：算法接管“人盯” 生产效率提升超四成-新闻中心",
+    "id": "rss-1fwz7os",
+    "title": "道恩股份子公司加码改性工程塑料- 政经",
     "summary": "",
     "content": null,
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBCcFJuWG1zWmIwQ21OZHBuV2dnMUo1dWszdjNiNE5Vd3BKMFFXRzBSUF9pY1JjRXE3SkpGY3o4aVVDVmlxdGs5bTZBUDgySFJzSUtudy1kUjBocjlyRjJ1c3dBSWZ5TWxvNEhQY2piMA?oc=5",
-    "published_at": "2026-12-18T01:59:00.000Z",
-    "source_name": "东营日报",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9RX19PSjRrRkF2ZU9tdWtPZ3dnVEVpejhYQlpVNkxDM0Zpdldka3RUY3FBbm84amZDRWtiOS1ra1lkdTlXci1NdFI2VjM2SkkyNDRxSWlKUDdYSGM?oc=5",
+    "published_at": "2026-12-17T02:35:25.000Z",
+    "source_name": "速豹新闻网",
     "category": "technical",
     "image_url": null,
-    "created_at": "2026-12-27T00:45:43.546Z"
-  },
-  {
-    "id": "rss-12x96z2",
-    "title": "道恩股份子公司加码改性工程塑料- 经济 - 读我网",
-    "summary": "",
-    "content": null,
-    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0xTHRqUFBhRU56RzVJTS1vNmc2SmFpYWdpbU56dVRLUmVRTl9uWTRhVW9LRGEyMFE3UG5yUTZQQmZoUGhTMC1ZaEs3ai1EV3hUeUlpYUd0dWZLNDQt?oc=5",
-    "published_at": "2026-12-17T02:15:30.000Z",
-    "source_name": "山东商报",
-    "category": "technical",
-    "image_url": null,
-    "created_at": "2026-12-27T00:45:43.546Z"
+    "created_at": "2026-12-28T01:04:31.516Z"
   },
   {
     "id": "rss-1gmt9ix",
@@ -165,19 +153,7 @@
     "source_name": "中宏网",
     "category": "technical",
     "image_url": null,
-    "created_at": "2026-12-27T00:45:43.483Z"
-  },
-  {
-    "id": "rss-13zl4o9",
-    "title": "海天集团创始人逝世，他从100元流动资金，干到全球三分之一份额",
-    "summary": "",
-    "content": null,
-    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ZV20zQTduVDBEZ0ZFSFVWc0hVY2NDY3B4MklGanV4c1B2YjVONFVHWExza0JiSHRfYmtxdUNqbTdEbFE5aHBwZW8wVEhra0ZlQ2t4ZUtfSllRd2JweDFDSA?oc=5",
-    "published_at": "2026-12-15T08:00:00.000Z",
-    "source_name": "搜狐网",
-    "category": "industry",
-    "image_url": null,
-    "created_at": "2026-12-27T00:45:43.496Z"
+    "created_at": "2026-12-28T01:04:31.461Z"
   },
   {
     "id": "rss-13z9fp0",
@@ -189,6 +165,30 @@
     "source_name": "雪球",
     "category": "industry",
     "image_url": null,
-    "created_at": "2026-12-27T00:45:43.496Z"
+    "created_at": "2026-12-28T01:04:31.432Z"
+  },
+  {
+    "id": "rss-zvkdtz",
+    "title": "海天集团创始人张静章逝世：曾带海天从小作坊，成为塑机产量全球第一的装备制造集团",
+    "summary": "",
+    "content": null,
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBseFFlWnllM1Mzd2FHTnFiWW4xeDhOeWljY3NYUjh3djdLTnJNV1hRZWlsRG42MUtqRHZqUXQtOHFWU0VCQm5TbGdKV3NOZng1UTUtZzBJZGQyR3pwYUlTaWRvdTM3TmM?oc=5",
+    "published_at": "2026-12-14T08:00:00.000Z",
+    "source_name": "搜狐网",
+    "category": "industry",
+    "image_url": null,
+    "created_at": "2026-12-28T01:04:31.432Z"
+  },
+  {
+    "id": "rss-ehlcce",
+    "title": "德国巴斯夫推出三款新型PA66工程塑料",
+    "summary": "",
+    "content": null,
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4wRXVnVHBLS3NRVzdtUC1PeTR2NG9tUmdsenMxOWNUOG5JNHQtXzFLUDkzUnJxQzBkM0F6aXl4aTNZbEZEVm9EWDRycW5FdzVNWi1HQ29fQjM?oc=5",
+    "published_at": "2026-12-10T09:15:00.000Z",
+    "source_name": "维度网",
+    "category": "technical",
+    "image_url": null,
+    "created_at": "2026-12-28T01:04:31.516Z"
   }
 ]
