@@ -9,7 +9,7 @@
     "source_name": "汽车之家",
     "category": "technical",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.354Z"
+    "created_at": "2027-01-02T01:58:45.931Z"
   },
   {
     "id": "rss-t0691k",
@@ -21,7 +21,7 @@
     "source_name": "搜狐网",
     "category": "technical",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.354Z"
+    "created_at": "2027-01-02T01:58:45.930Z"
   },
   {
     "id": "rss-2egu5r",
@@ -33,7 +33,7 @@
     "source_name": "搜狐网",
     "category": "industry",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.371Z"
+    "created_at": "2027-01-02T01:58:45.949Z"
   },
   {
     "id": "rss-j2wcfk",
@@ -45,7 +45,7 @@
     "source_name": "搜狐网",
     "category": "technical",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.429Z"
+    "created_at": "2027-01-02T01:58:46.039Z"
   },
   {
     "id": "rss-2n9y4v",
@@ -57,19 +57,7 @@
     "source_name": "Longbridge",
     "category": "industry",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.304Z"
-  },
-  {
-    "id": "rss-1cje324",
-    "title": "小型伺服注塑机推荐：海天MAV/F PRO 2.8秒高速成型",
-    "summary": "",
-    "content": null,
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE52NGJCMXVJOGQ4SmVab29zaTRzQWFTeGdoNFNXdkhOWmZGSnIxZnRUbWxPaVBnc3RUSDJ0SXg0S0E1SnhsbzdDTndZbXBnQ0hBcVNSckc4R0M4VjNoUFRSV2d6VlhpZW44M3BVZWstVQ?oc=5",
-    "published_at": "2026-12-28T04:47:01.000Z",
-    "source_name": "新浪财经_金融信息服务商",
-    "category": "industry",
-    "image_url": null,
-    "created_at": "2027-01-01T01:54:29.371Z"
+    "created_at": "2027-01-02T01:58:45.921Z"
   },
   {
     "id": "rss-zoe4te",
@@ -81,7 +69,19 @@
     "source_name": "ThePaper.cn",
     "category": "technical",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.429Z"
+    "created_at": "2027-01-02T01:58:46.040Z"
+  },
+  {
+    "id": "rss-1m71amx",
+    "title": "浙江贝克智能科技：注塑加工定制化实践解析",
+    "summary": "",
+    "content": null,
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAyVTE1RkN4VGYxRDZZUUJrZkNGSXBrNThXcUNBREJCVk9GVEpRVEE3S21PVzRKSmhCbEZ2anhjRGZKTV9zdmFYRmVzeGZ3UE5NdWkycVhYeHpRVEVfWWVxREtvZDZIM2M?oc=5",
+    "published_at": "2026-12-26T08:27:37.000Z",
+    "source_name": "中国工控网",
+    "category": "technical",
+    "image_url": null,
+    "created_at": "2027-01-02T01:58:46.081Z"
   },
   {
     "id": "rss-1fbg064",
@@ -93,7 +93,7 @@
     "source_name": "雪球",
     "category": "technical",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.429Z"
+    "created_at": "2027-01-02T01:58:46.039Z"
   },
   {
     "id": "rss-xfar38",
@@ -105,7 +105,7 @@
     "source_name": "中国工控网",
     "category": "technical",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.418Z"
+    "created_at": "2027-01-02T01:58:46.082Z"
   },
   {
     "id": "rss-4nqzee",
@@ -117,7 +117,7 @@
     "source_name": "大河财立方",
     "category": "industry",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.423Z"
+    "created_at": "2027-01-02T01:58:46.057Z"
   },
   {
     "id": "rss-4hqypr",
@@ -129,31 +129,31 @@
     "source_name": "21财经",
     "category": "industry",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.371Z"
+    "created_at": "2027-01-02T01:58:45.949Z"
   },
   {
-    "id": "rss-qnu4zu",
-    "title": "记者探访颐工材料智能工厂：算法接管“人盯” 生产效率提升超四成-新闻中心",
+    "id": "rss-1nfrlti",
+    "title": "把AI做成标准件，广东上市公司牵引产业链升级",
     "summary": "",
     "content": null,
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBCcFJuWG1zWmIwQ21OZHBuV2dnMUo1dWszdjNiNE5Vd3BKMFFXRzBSUF9pY1JjRXE3SkpGY3o4aVVDVmlxdGs5bTZBUDgySFJzSUtudy1kUjBocjlyRjJ1c3dBSWZ5TWxvNEhQY2piMA?oc=5",
-    "published_at": "2026-12-18T08:00:00.000Z",
-    "source_name": "东营日报",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE55OTBuNm8yRlVxbGxIdVdKQTdDc3ZFVmJXOWNZSUN6VU1qSXlZUUFIM19ObWtxSWxObzdOYlBCejRhV1NGVmR2b0JFM0RPc0w3WG4wb2p3?oc=5",
+    "published_at": "2026-12-22T08:00:00.000Z",
+    "source_name": "腾讯新闻",
     "category": "technical",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.429Z"
+    "created_at": "2027-01-02T01:58:45.930Z"
   },
   {
-    "id": "rss-1gmt9ix",
-    "title": "知业科技：从首版工艺生成到缺陷修正，AI如何参与注塑调机全过程？",
+    "id": "rss-13zl4o9",
+    "title": "海天集团创始人逝世，他从100元流动资金，干到全球三分之一份额",
     "summary": "",
     "content": null,
-    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1kYjdmbFp2Q1lERjdIY1hzaDQ3OWZzVWdJMHNXMUNCYjBEUEhSb3FCckNaRUgtY3dhekFFdFV4NkhBM2ZRTi0zcWpoMzE1RUdVMHZtVnR2Vmw2UWRsbDRFaXRR?oc=5",
-    "published_at": "2026-12-16T08:16:21.000Z",
-    "source_name": "中宏网",
-    "category": "technical",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ZV20zQTduVDBEZ0ZFSFVWc0hVY2NDY3B4MklGanV4c1B2YjVONFVHWExza0JiSHRfYmtxdUNqbTdEbFE5aHBwZW8wVEhra0ZlQ2t4ZUtfSllRd2JweDFDSA?oc=5",
+    "published_at": "2026-12-15T08:00:00.000Z",
+    "source_name": "搜狐网",
+    "category": "industry",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.354Z"
+    "created_at": "2027-01-02T01:58:45.949Z"
   },
   {
     "id": "rss-1ml4b37",
@@ -165,7 +165,7 @@
     "source_name": "京报网",
     "category": "industry",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.423Z"
+    "created_at": "2027-01-02T01:58:46.057Z"
   },
   {
     "id": "rss-13z9fp0",
@@ -177,18 +177,18 @@
     "source_name": "雪球",
     "category": "industry",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.371Z"
+    "created_at": "2027-01-02T01:58:45.949Z"
   },
   {
-    "id": "rss-zvkdtz",
-    "title": "海天集团创始人张静章逝世：曾带海天从小作坊，成为塑机产量全球第一的装备制造集团",
+    "id": "rss-85jl1m",
+    "title": "注塑市场规模、份额、增长预​​测，2034 年",
     "summary": "",
     "content": null,
-    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBseFFlWnllM1Mzd2FHTnFiWW4xeDhOeWljY3NYUjh3djdLTnJNV1hRZWlsRG42MUtqRHZqUXQtOHFWU0VCQm5TbGdKV3NOZng1UTUtZzBJZGQyR3pwYUlTaWRvdTM3TmM?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8yb1JBRGtHQjc2bUNSLTlpQU00QktfeWJ4UXJNUFR5NXljWGgzbW1jUFNrQnVBTWo5blZfd1NXQWtld0oyREd3bElHY3BRVkZrQkE3MGVfdWNEZlZGa3ByZFJ6bUpaYlpxc19vQUU0T3h0aDdVRERoVWh2SXV6SzQ?oc=5",
     "published_at": "2026-12-14T08:00:00.000Z",
-    "source_name": "搜狐网",
+    "source_name": "Fortune Business Insights",
     "category": "industry",
     "image_url": null,
-    "created_at": "2027-01-01T01:54:29.371Z"
+    "created_at": "2027-01-02T01:58:45.950Z"
   }
 ]
